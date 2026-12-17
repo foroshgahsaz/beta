@@ -12,11 +12,11 @@ final class DependencyChecker {
 	private string $error_message = '';
 
 	public function check(): bool {
-		if ( version_compare( PHP_VERSION, '8.2', '<' ) ) {
+		if ( version_compare( PHP_VERSION, '8.0', '<' ) ) {
 			$this->error_message = sprintf(
 				/* translators: %s: required PHP version */
 				__( 'رفاه بتا requires PHP %s or newer.', 'refah-beta' ),
-				'8.2'
+				'8.0'
 			);
 
 			return false;

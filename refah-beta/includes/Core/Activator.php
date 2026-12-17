@@ -14,7 +14,7 @@ final class Activator {
 			deactivate_plugins( RFB_PLUGIN_BASENAME );
 			wp_die(
 				esc_html__(
-					'رفاه بتا requires PHP 8.2+, WordPress 6.4+, and WooCommerce 8.0+.',
+					'رفاه بتا requires PHP 8.0+, WordPress 6.4+, and WooCommerce 8.0+.',
 					'refah-beta'
 				),
 				esc_html__( 'Plugin Activation Error', 'refah-beta' ),
@@ -31,7 +31,7 @@ final class Activator {
 	}
 
 	private static function can_activate(): bool {
-		if ( version_compare( PHP_VERSION, '8.2', '<' ) ) {
+		if ( version_compare( PHP_VERSION, '8.0', '<' ) ) {
 			return false;
 		}
 

@@ -6,7 +6,7 @@ namespace Refah\Beta\Logging;
 
 final class AuditLogger {
 
-	public function __construct( private readonly \wpdb $wpdb ) {}
+	public function __construct( private \wpdb $wpdb ) {}
 
 	/**
 	 * @param array<string, mixed>|null $previous

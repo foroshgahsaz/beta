@@ -11,7 +11,7 @@ use Refah\Beta\Config\PluginSettings;
  */
 final class BetaApi {
 
-	public function __construct( private readonly HttpClient $http ) {}
+	public function __construct( private HttpClient $http ) {}
 
 	public function credit_inquiry( string $national_code, array $context = array() ): ResponseHandler {
 		$path = '/beta/1.0/credit/' . rawurlencode( $national_code ) . '/inquiry';

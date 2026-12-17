@@ -11,7 +11,7 @@ final class Authentication {
 
 	private ?TokenManager $token_manager = null;
 
-	public function __construct( private readonly Encryption $encryption ) {}
+	public function __construct( private Encryption $encryption ) {}
 
 	public function set_token_manager( TokenManager $token_manager ): void {
 		$this->token_manager = $token_manager;

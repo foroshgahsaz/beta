@@ -3,8 +3,8 @@ Contributors: refah-beta
 Tags: woocommerce, payment-gateway, refah, credit
 Requires at least: 6.4
 Tested up to: 6.7
-Requires PHP: 8.2
-Stable tag: 1.0.0
+Requires PHP: 8.0
+Stable tag: 1.1.1
 License: Proprietary
 Text Domain: refah-beta
 

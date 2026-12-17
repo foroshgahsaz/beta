@@ -11,9 +11,9 @@ use Refah\Beta\Security\LogRedactor;
 final class HttpClient {
 
 	public function __construct(
-		private readonly Authentication $authentication,
-		private readonly Logger $logger,
-		private readonly LogRedactor $redactor
+		private Authentication $authentication,
+		private Logger $logger,
+		private LogRedactor $redactor
 	) {}
 
 	/**

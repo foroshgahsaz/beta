@@ -6,7 +6,7 @@ namespace Refah\Beta\Database\Repositories;
 
 final class TransactionRepository {
 
-	public function __construct( private readonly \wpdb $wpdb ) {}
+	public function __construct( private \wpdb $wpdb ) {}
 
 	private function table(): string {
 		return $this->wpdb->prefix . 'rfb_transactions';

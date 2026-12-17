@@ -14,8 +14,8 @@ final class TokenManager {
 	private const EXPIRES_OPTION = 'rfb_token_expires_at';
 
 	public function __construct(
-		private readonly Authentication $authentication,
-		private readonly Encryption $encryption
+		private Authentication $authentication,
+		private Encryption $encryption
 	) {}
 
 	public function get_valid_token(): string {

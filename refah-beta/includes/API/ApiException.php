@@ -8,9 +8,9 @@ final class ApiException extends \Exception {
 
 	public function __construct(
 		string $message,
-		private readonly ?int $http_status = null,
-		private readonly ?int $business_status = null,
-		private readonly ?string $service = null,
+		private ?int $http_status = null,
+		private ?int $business_status = null,
+		private ?string $service = null,
 		int $code = 0,
 		?\Throwable $previous = null
 	) {

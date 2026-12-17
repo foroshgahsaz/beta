@@ -9,7 +9,7 @@ use Refah\Beta\Core\ServiceContainer;
 
 final class SalesSyncService {
 
-	public function __construct( private readonly ?BetaApi $api = null ) {}
+	public function __construct( private ?BetaApi $api = null ) {}
 
 	private function api(): BetaApi {
 		return $this->api ?? ServiceContainer::instance()->beta_api();

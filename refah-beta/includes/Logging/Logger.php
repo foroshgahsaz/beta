@@ -8,7 +8,7 @@ use Refah\Beta\Config\PluginSettings;
 
 final class Logger {
 
-	public function __construct( private readonly \wpdb $wpdb ) {}
+	public function __construct( private \wpdb $wpdb ) {}
 
 	/**
 	 * @param array<string, mixed> $context

@@ -10,9 +10,9 @@ final class ResponseHandler {
 	 * @param array<string, mixed>|null $body
 	 */
 	public function __construct(
-		private readonly int $http_status,
-		private readonly ?array $body,
-		private readonly string $raw_body
+		private int $http_status,
+		private ?array $body,
+		private string $raw_body
 	) {}
 
 	public function http_status(): int {

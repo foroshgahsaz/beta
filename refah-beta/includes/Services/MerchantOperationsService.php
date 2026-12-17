@@ -14,8 +14,8 @@ use Refah\Beta\Logging\AuditLogger;
 final class MerchantOperationsService {
 
 	public function __construct(
-		private readonly ?BetaApi $api = null,
-		private readonly ?AuditLogger $audit = null
+		private ?BetaApi $api = null,
+		private ?AuditLogger $audit = null
 	) {}
 
 	private function api(): BetaApi {

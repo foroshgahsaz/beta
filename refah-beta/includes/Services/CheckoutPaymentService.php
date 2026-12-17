@@ -20,10 +20,10 @@ use Refah\Beta\Security\RateLimiter;
 final class CheckoutPaymentService {
 
 	public function __construct(
-		private readonly BetaApi $api,
-		private readonly TransactionRepository $transactions,
-		private readonly Encryption $encryption,
-		private readonly RateLimiter $rate_limiter
+		private BetaApi $api,
+		private TransactionRepository $transactions,
+		private Encryption $encryption,
+		private RateLimiter $rate_limiter
 	) {}
 
 	/**
