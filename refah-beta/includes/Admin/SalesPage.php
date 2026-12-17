@@ -30,7 +30,7 @@ final class SalesPage {
 				<button class="button" type="submit" name="rfb_sync_sales" value="1"><?php esc_html_e( 'همگام‌سازی از بانک', 'refah-beta' ); ?></button>
 			</form>
 			<table class="widefat striped">
-				<thead><tr><th>ID</th><th><?php esc_html_e( 'شناسه بانک', 'refah-beta' ); ?></th><th><?php esc_html_e( 'سفارش', 'refah-beta' ); ?></th><th><?php esc_html_e( 'مبلغ', 'refah-beta' ); ?></th><th><?php esc_html_e( 'اقساط', 'refah-beta' ); ?></th></tr></thead>
+				<thead><tr><th>ID</th><th><?php esc_html_e( 'شناسه بانک', 'refah-beta' ); ?></th><th><?php esc_html_e( 'سفارش', 'refah-beta' ); ?></th><th><?php esc_html_e( 'مبلغ', 'refah-beta' ); ?></th><th><?php esc_html_e( 'اقساط', 'refah-beta' ); ?></th><th></th></tr></thead>
 				<tbody>
 				<?php foreach ( (array) $rows as $row ) : ?>
 					<tr>
@@ -39,6 +39,7 @@ final class SalesPage {
 						<td><?php echo esc_html( (string) ( $row['wc_order_id'] ?? '—' ) ); ?></td>
 						<td><?php echo esc_html( number_format_i18n( (int) $row['amount'] ) ); ?></td>
 						<td><?php echo esc_html( (string) $row['number_of_installments'] ); ?></td>
+						<td><a href="<?php echo esc_url( admin_url( 'admin.php?page=rfb-sale-detail&sale_id=' . (int) $row['id'] ) ); ?>"><?php esc_html_e( 'مدیریت', 'refah-beta' ); ?></a></td>
 					</tr>
 				<?php endforeach; ?>
 				</tbody>

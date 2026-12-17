@@ -14,6 +14,11 @@ final class SettingsPage {
 	public static function render(): void {
 		Permissions::require_manage();
 
+		if ( isset( $_POST['rfb_apply_bank_profile'] ) && check_admin_referer( 'rfb_settings' ) ) {
+			PluginSettings::update( PluginSettings::production_profile() );
+			echo '<div class="notice notice-success"><p>' . esc_html__( 'پروفایل استاندارد بانک اعمال شد.', 'refah-beta' ) . '</p></div>';
+		}
+
 		if ( isset( $_POST['rfb_save_settings'] ) && check_admin_referer( 'rfb_settings' ) ) {
 			self::save();
 			echo '<div class="notice notice-success"><p>' . esc_html__( 'ذخیره شد.', 'refah-beta' ) . '</p></div>';
@@ -46,9 +51,18 @@ final class SettingsPage {
 						<tr><th><?php esc_html_e( 'حداکثر مبلغ (بانک)', 'refah-beta' ); ?></th><td><input type="number" name="max_amount" value="<?php echo esc_attr( (string) $s['max_amount'] ); ?>" /></td></tr>
 						<tr><th><?php esc_html_e( 'اقساط پیش‌فرض', 'refah-beta' ); ?></th><td><input type="number" name="default_installments" value="<?php echo esc_attr( (string) $s['default_installments'] ); ?>" /></td></tr>
 						<tr><th><?php esc_html_e( 'تسویه مهمان', 'refah-beta' ); ?></th><td><label><input type="checkbox" name="guest_checkout" value="yes" <?php checked( $s['guest_checkout'], 'yes' ); ?> /> <?php esc_html_e( 'مجاز', 'refah-beta' ); ?></label></td></tr>
+						<tr><th><?php esc_html_e( 'محصولات مجاز (ID با کاما)', 'refah-beta' ); ?></th><td><input class="large-text" name="allowed_product_ids" value="<?php echo esc_attr( (string) $s['allowed_product_ids'] ); ?>" /></td></tr>
+						<tr><th><?php esc_html_e( 'محصولات ممنوع', 'refah-beta' ); ?></th><td><input class="large-text" name="restricted_product_ids" value="<?php echo esc_attr( (string) $s['restricted_product_ids'] ); ?>" /></td></tr>
+						<tr><th><?php esc_html_e( 'دسته‌های مجاز', 'refah-beta' ); ?></th><td><input class="large-text" name="allowed_category_ids" value="<?php echo esc_attr( (string) $s['allowed_category_ids'] ); ?>" /></td></tr>
+						<tr><th><?php esc_html_e( 'ضریب تبدیل مبلغ فروشگاه', 'refah-beta' ); ?></th><td><input name="store_currency_factor" type="number" step="0.0001" value="<?php echo esc_attr( (string) $s['store_currency_factor'] ); ?>" /></td></tr>
 					<?php endif; ?>
 				</table>
-				<p><button type="submit" class="button button-primary" name="rfb_save_settings" value="1"><?php esc_html_e( 'ذخیره', 'refah-beta' ); ?></button></p>
+				<p>
+					<?php if ( $is_bank ) : ?>
+						<button type="submit" class="button" name="rfb_apply_bank_profile" value="1"><?php esc_html_e( 'اعمال پروفایل استاندارد بانک', 'refah-beta' ); ?></button>
+					<?php endif; ?>
+					<button type="submit" class="button button-primary" name="rfb_save_settings" value="1"><?php esc_html_e( 'ذخیره', 'refah-beta' ); ?></button>
+				</p>
 			</form>
 		</div>
 		<?php
@@ -62,6 +76,7 @@ final class SettingsPage {
 			'gateway_enabled', 'api_base_url', 'token_path', 'client_id', 'terminal_name',
 			'token_request_format', 'api_auth_header_mode', 'installments_http_method', 'amount_unit',
 			'gateway_title', 'gateway_description', 'min_amount', 'max_amount', 'default_installments', 'guest_checkout',
+			'allowed_product_ids', 'restricted_product_ids', 'allowed_category_ids', 'restricted_category_ids', 'store_currency_factor',
 		);
 
 		foreach ( $fields as $field ) {

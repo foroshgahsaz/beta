@@ -53,6 +53,15 @@ final class AdminMenu {
 				array( $meta[1], 'render' )
 			);
 		}
+
+		add_submenu_page(
+			null,
+			__( 'جزئیات فروش', 'refah-beta' ),
+			__( 'جزئیات فروش', 'refah-beta' ),
+			$cap,
+			'rfb-sale-detail',
+			array( SaleDetailPage::class, 'render' )
+		);
 	}
 
 	public static function assets( string $hook ): void {

@@ -55,6 +55,27 @@ final class PluginSettings {
 			'order_status_unresolved'      => 'on-hold',
 			'api_log_retention_days'       => 30,
 			'allow_data_removal_on_uninstall' => 'no',
+			'support_variable_products'    => 'yes',
+			'allowed_product_ids'          => '',
+			'restricted_product_ids'       => '',
+			'allowed_category_ids'         => '',
+			'restricted_category_ids'      => '',
+			'allowed_roles'                => array(),
+		);
+	}
+
+	/**
+	 * Production profile per bank integration package (form token + Bearer + GET installments).
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function production_profile(): array {
+		return array(
+			'token_request_format'     => 'form',
+			'api_auth_header_mode'     => 'bearer',
+			'installments_http_method' => 'GET',
+			'grant_type'               => 'client_credentials',
+			'enforce_https'            => 'yes',
 		);
 	}
 

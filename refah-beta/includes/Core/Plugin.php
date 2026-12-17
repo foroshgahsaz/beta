@@ -9,6 +9,7 @@ use Refah\Beta\Admin\AjaxHandler;
 use Refah\Beta\Frontend\Assets;
 use Refah\Beta\Gateway\Blocks\BlocksRegistrar;
 use Refah\Beta\Gateway\CheckoutHandler;
+use Refah\Beta\Gateway\CheckoutValidation;
 use Refah\Beta\Gateway\GatewayRegistrar;
 use Refah\Beta\Gateway\OrderStatuses;
 
@@ -59,6 +60,7 @@ final class Plugin {
 		GatewayRegistrar::register();
 		BlocksRegistrar::register();
 		CheckoutHandler::register();
+		CheckoutValidation::register();
 		Assets::register();
 	}
 }

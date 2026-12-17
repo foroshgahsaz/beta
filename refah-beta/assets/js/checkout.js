@@ -80,6 +80,7 @@
           setStatus(res.message, false);
           return;
         }
+        window.rfbPaymentReady = true;
         setStatus(cfg.i18n.ready, true);
         $root.find('.rfb-steps li').removeClass('is-active').last().addClass('is-active');
       })

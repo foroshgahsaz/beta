@@ -24,7 +24,6 @@ final class CheckoutHandler {
 			add_action( 'wp_ajax_nopriv_' . $action, array( $handler, str_replace( 'rfb_', '', $action ) ) );
 		}
 
-		add_action( 'woocommerce_checkout_process', array( $handler, 'validate_checkout' ) );
 	}
 
 	public function credit_inquiry(): void {
@@ -65,17 +64,6 @@ final class CheckoutHandler {
 
 		$total = WC()->cart ? (float) WC()->cart->get_total( 'edit' ) : 0.0;
 		wp_send_json( $this->payment_service()->consume( $national, $otp, $internal_id, $total, $input ) );
-	}
-
-	public function validate_checkout(): void {
-		if ( empty( $_POST['payment_method'] ) || 'refah_beta' !== $_POST['payment_method'] ) {
-			return;
-		}
-
-		$tx = WC()->session ? WC()->session->get( 'rfb_checkout_tx' ) : '';
-		if ( ! $tx ) {
-			wc_add_notice( __( 'لطفاً پرداخت اعتباری را با OTP تکمیل کنید.', 'refah-beta' ), 'error' );
-		}
 	}
 
 	private function payment_service(): CheckoutPaymentService {

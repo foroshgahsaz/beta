@@ -7,6 +7,8 @@ namespace Refah\Beta\Gateway;
 use Refah\Beta\Config\PluginSettings;
 use Refah\Beta\Database\Repositories\TransactionRepository;
 use Refah\Beta\Gateway\PaymentStateManager;
+use Refah\Beta\Helpers\Currency;
+
 final class RefahBetaGateway extends \WC_Payment_Gateway {
 
 	public function __construct() {
@@ -22,6 +24,7 @@ final class RefahBetaGateway extends \WC_Payment_Gateway {
 
 		$this->init_form_fields();
 		$this->init_settings();
+		$this->enabled = PluginSettings::is_gateway_enabled() ? 'yes' : 'no';
 
 		add_action( 'woocommerce_update_options_payment_gateways_' . $this->id, array( $this, 'process_admin_options' ) );
 	}
@@ -39,7 +42,7 @@ final class RefahBetaGateway extends \WC_Payment_Gateway {
 			return false;
 		}
 
-		return true;
+		return GatewayEligibility::cart_is_eligible() && GatewayEligibility::user_role_allowed();
 	}
 
 	public function payment_fields(): void {
@@ -82,6 +85,14 @@ final class RefahBetaGateway extends \WC_Payment_Gateway {
 			return array( 'result' => 'fail' );
 		}
 
+		$expected_amount = (int) ( $row['amount'] ?? 0 );
+		$order_amount    = Currency::order_total_to_bank_amount( (float) $order->get_total() );
+		if ( $expected_amount !== $order_amount ) {
+			wc_add_notice( __( 'مبلغ سفارش با تراکنش اعتباری مطابقت ندارد.', 'refah-beta' ), 'error' );
+
+			return array( 'result' => 'fail' );
+		}
+
 		$repo->update(
 			(int) $row['id'],
 			array(
@@ -92,6 +103,8 @@ final class RefahBetaGateway extends \WC_Payment_Gateway {
 
 		$this->record_sale( $order, $row );
 
+		$success_status = (string) PluginSettings::get( 'order_status_success', 'processing' );
+		$order->set_status( $success_status );
 		$order->payment_complete( (string) ( $row['bank_sale_id'] ?? '' ) );
 		$order->add_order_note(
 			sprintf(
@@ -138,6 +151,14 @@ final class RefahBetaGateway extends \WC_Payment_Gateway {
 				'updated_at'             => current_time( 'mysql', true ),
 			)
 		);
+	}
+
+	public function process_admin_options(): bool {
+		$saved = parent::process_admin_options();
+		$enabled = $this->get_option( 'enabled', 'no' );
+		PluginSettings::update( array( 'gateway_enabled' => 'yes' === $enabled ? 'yes' : 'no' ) );
+
+		return $saved;
 	}
 
 	public function init_form_fields(): void {

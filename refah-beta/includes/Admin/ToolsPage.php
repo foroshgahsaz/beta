@@ -9,11 +9,17 @@ use Refah\Beta\API\TokenManager;
 use Refah\Beta\Core\ServiceContainer;
 use Refah\Beta\Database\Migration;
 use Refah\Beta\Security\Permissions;
+use Refah\Beta\Services\ReconciliationService;
 
 final class ToolsPage {
 
 	public static function render(): void {
 		Permissions::require_manage();
+
+		if ( isset( $_POST['rfb_reconcile'] ) && check_admin_referer( 'rfb_tools' ) ) {
+			$n = ( new ReconciliationService() )->run();
+			echo '<div class="notice notice-success"><p>' . esc_html( sprintf( __( '%d تراکنش همگام شد.', 'refah-beta' ), $n ) ) . '</p></div>';
+		}
 
 		if ( isset( $_POST['rfb_test_token'] ) && check_admin_referer( 'rfb_tools' ) ) {
 			$auth  = new Authentication( ServiceContainer::instance()->encryption() );
@@ -33,6 +39,7 @@ final class ToolsPage {
 				<li><?php esc_html_e( 'جداول DB:', 'refah-beta' ); ?> <?php echo Migration::is_complete( $GLOBALS['wpdb']->prefix ) ? 'OK' : '—'; ?></li>
 			</ul>
 			<form method="post"><?php wp_nonce_field( 'rfb_tools' ); ?>
+				<button class="button" type="submit" name="rfb_reconcile" value="1"><?php esc_html_e( 'اجرای بازیابی تراکنش‌های نامشخص', 'refah-beta' ); ?></button>
 				<button class="button button-primary" type="submit" name="rfb_test_token" value="1"><?php esc_html_e( 'تست دریافت توکن (بدون تراکنش مالی)', 'refah-beta' ); ?></button>
 			</form>
 		</div>

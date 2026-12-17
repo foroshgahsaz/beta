@@ -11,7 +11,8 @@ final class Assets {
 	}
 
 	public static function enqueue(): void {
-		if ( ! is_checkout() ) {
+		$is_checkout = is_checkout() || ( function_exists( 'has_block' ) && has_block( 'woocommerce/checkout' ) );
+		if ( ! $is_checkout ) {
 			return;
 		}
 
