@@ -1,0 +1,33 @@
+.rfb-checkout {
+	direction: rtl;
+	text-align: right;
+	margin: 1rem 0;
+	padding: 1rem;
+	border: 1px solid #e2e2e2;
+	border-radius: 8px;
+}
+
+.rfb-steps {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	list-style: none;
+	padding: 0;
+	margin: 0 0 1rem;
+}
+
+.rfb-steps li {
+	padding: 0.25rem 0.75rem;
+	border-radius: 999px;
+	background: #f0f0f0;
+	font-size: 0.85rem;
+}
+
+.rfb-steps li.is-active {
+	background: #2271b1;
+	color: #fff;
+}
+
+.rfb-status.is-error {
+	color: #b32d2e;
+}

@@ -1,0 +1,19 @@
+.rfb-admin .rfb-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	gap: 1rem;
+	margin: 1rem 0;
+}
+
+.rfb-admin .rfb-card {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	padding: 1rem;
+	text-align: center;
+}
+
+.rfb-admin .rfb-card strong {
+	display: block;
+	font-size: 1.4rem;
+}
