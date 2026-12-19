@@ -267,9 +267,11 @@ final class CheckoutPaymentService {
 		}
 
 		$installments = (int) ( $input['installments'] ?? PluginSettings::get( 'default_installments', 12 ) );
-		$min_inst     = (int) PluginSettings::get( 'min_installments', 1 );
-		$max_inst     = (int) PluginSettings::get( 'max_installments', 36 );
-		$installments = max( $min_inst, min( $max_inst, $installments ) );
+		$normalized   = PluginSettings::normalize_installment_count( $installments );
+		if ( null === $normalized ) {
+			return array( 'error' => __( 'تعداد اقساط انتخاب‌شده مجاز نیست.', 'refah-beta' ) );
+		}
+		$installments = $normalized;
 
 		$start_month = sanitize_text_field( (string) ( $input['start_month'] ?? '' ) );
 		$title       = sanitize_text_field( (string) ( $input['title'] ?? get_bloginfo( 'name' ) ) );

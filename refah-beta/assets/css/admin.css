@@ -1,19 +1,132 @@
+:root {
+	--rfb-admin-purple: #4a1d6a;
+	--rfb-admin-magenta: #d91e8c;
+	--rfb-admin-gradient: linear-gradient(135deg, #4a1d6a 0%, #8b2d9e 50%, #d91e8c 100%);
+}
+
+.rfb-admin {
+	--rfb-card-radius: 12px;
+	max-width: 1100px;
+}
+
+.rfb-admin .rfb-hero {
+	margin: 0 0 1.5rem;
+	padding: 1.5rem 1.75rem;
+	border-radius: var(--rfb-card-radius);
+	background: var(--rfb-admin-gradient);
+	color: #fff;
+	box-shadow: 0 12px 32px rgba(74, 29, 106, 0.25);
+}
+
+.rfb-admin .rfb-hero h1 {
+	margin: 0;
+	padding: 0;
+	color: #fff;
+	font-size: 1.6rem;
+	font-weight: 700;
+	border: 0;
+}
+
+.rfb-admin .rfb-hero p {
+	margin: 0.5rem 0 0;
+	opacity: 0.92;
+	font-size: 0.95rem;
+}
+
 .rfb-admin .rfb-cards {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
 	gap: 1rem;
-	margin: 1rem 0;
+	margin: 0 0 1.5rem;
 }
 
 .rfb-admin .rfb-card {
 	background: #fff;
-	border: 1px solid #dcdcde;
-	border-radius: 8px;
-	padding: 1rem;
+	border: 1px solid rgba(123, 45, 158, 0.15);
+	border-radius: var(--rfb-card-radius);
+	padding: 1.25rem 1rem;
 	text-align: center;
+	position: relative;
+	overflow: hidden;
+	box-shadow: 0 4px 16px rgba(74, 29, 106, 0.06);
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.rfb-admin .rfb-card::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	right: 0;
+	left: 0;
+	height: 4px;
+	background: var(--rfb-admin-gradient);
+}
+
+.rfb-admin .rfb-card:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 10px 24px rgba(74, 29, 106, 0.12);
 }
 
 .rfb-admin .rfb-card strong {
 	display: block;
-	font-size: 1.4rem;
+	font-size: 1.65rem;
+	font-weight: 700;
+	color: var(--rfb-admin-purple);
+	line-height: 1.2;
+}
+
+.rfb-admin .rfb-card span {
+	display: block;
+	margin-top: 0.35rem;
+	font-size: 0.85rem;
+	color: #555;
+}
+
+.rfb-admin .rfb-meta-bar {
+	padding: 0.85rem 1rem;
+	border-radius: var(--rfb-card-radius);
+	background: linear-gradient(135deg, rgba(74, 29, 106, 0.06), rgba(217, 30, 140, 0.08));
+	border: 1px solid rgba(123, 45, 158, 0.18);
+	font-size: 0.9rem;
+}
+
+.rfb-admin .form-table th {
+	color: var(--rfb-admin-purple);
+	font-weight: 600;
+}
+
+.rfb-admin .form-table input.regular-text,
+.rfb-admin .form-table textarea,
+.rfb-admin .form-table select {
+	border-radius: 8px;
+	border-color: #dcdcde;
+}
+
+.rfb-admin .form-table input.regular-text:focus,
+.rfb-admin .form-table textarea:focus,
+.rfb-admin .form-table select:focus {
+	border-color: var(--rfb-admin-magenta);
+	box-shadow: 0 0 0 2px rgba(217, 30, 140, 0.15);
+}
+
+.rfb-admin .button-primary {
+	background: var(--rfb-admin-gradient) !important;
+	border: none !important;
+	border-radius: 999px !important;
+	padding: 0.35rem 1.25rem !important;
+	text-shadow: none !important;
+	box-shadow: 0 6px 16px rgba(217, 30, 140, 0.3) !important;
+}
+
+.rfb-admin .button-primary:hover {
+	filter: brightness(1.05);
+}
+
+.rfb-admin .rfb-settings-note {
+	margin: 0 0 1rem;
+	padding: 0.75rem 1rem;
+	border-radius: 8px;
+	background: #f6f3f9;
+	border-right: 4px solid var(--rfb-admin-magenta);
+	font-size: 0.9rem;
 }

@@ -38,11 +38,13 @@ final class Assets {
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 				'nonce'   => wp_create_nonce( 'rfb_checkout' ),
 				'i18n'    => array(
-					'loading'  => __( 'در حال پردازش…', 'refah-beta' ),
-					'error'    => __( 'خطا در ارتباط با سرور.', 'refah-beta' ),
-					'credit'   => __( 'اعتبار قابل استفاده: %s', 'refah-beta' ),
-					'otpSent'  => __( 'رمز یکبارمصرف ارسال شد.', 'refah-beta' ),
-					'ready'    => __( 'پرداخت اعتباری تأیید شد. اکنون می‌توانید سفارش را ثبت کنید.', 'refah-beta' ),
+					'loading'          => __( 'در حال پردازش…', 'refah-beta' ),
+					'error'            => __( 'خطا در ارتباط با سرور.', 'refah-beta' ),
+					'credit'           => __( 'اعتبار قابل استفاده: %s ریال', 'refah-beta' ),
+					'otpSent'          => __( 'رمز یکبارمصرف ارسال شد.', 'refah-beta' ),
+					'ready'            => __( 'پرداخت تأیید شد. در حال ثبت سفارش…', 'refah-beta' ),
+					'completeInquiry'  => __( 'ابتدا استعلام اعتبار را انجام دهید.', 'refah-beta' ),
+					'seconds'          => __( 'ثانیه', 'refah-beta' ),
 				),
 			)
 		);
