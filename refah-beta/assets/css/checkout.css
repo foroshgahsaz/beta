@@ -262,7 +262,9 @@
 
 .rfb-field input,
 .rfb-field select {
+	box-sizing: border-box;
 	width: 100%;
+	max-width: 100%;
 	padding: 0.65rem 0.85rem;
 	border: 1px solid #ddd;
 	border-radius: 10px;
