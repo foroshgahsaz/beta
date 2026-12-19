@@ -45,6 +45,7 @@ final class PluginSettings {
 			'min_installments'             => 1,
 			'max_installments'             => 36,
 			'default_installments'         => 12,
+			'allowed_installment_counts'   => '6,12',
 			'allow_installment_choice'     => 'yes',
 			'allow_start_month_choice'     => 'yes',
 			'use_bank_valid_months_only'   => 'yes',
@@ -123,5 +124,47 @@ final class PluginSettings {
 
 	public static function api_base(): string {
 		return untrailingslashit( (string) self::get( 'api_base_url', 'https://api.rb24.ir' ) );
+	}
+
+	/**
+	 * Installment counts the customer may choose (admin-defined). Empty string falls back to default only.
+	 *
+	 * @return int[]
+	 */
+	public static function installment_choices(): array {
+		$raw = trim( (string) self::get( 'allowed_installment_counts', '' ) );
+		if ( '' !== $raw ) {
+			$parts = preg_split( '/[\s,،]+/', $raw ) ?: array();
+			$out   = array();
+			foreach ( $parts as $part ) {
+				$n = (int) $part;
+				if ( $n > 0 ) {
+					$out[] = $n;
+				}
+			}
+			$out = array_values( array_unique( $out ) );
+			sort( $out );
+			if ( $out ) {
+				return $out;
+			}
+		}
+
+		$default = (int) self::get( 'default_installments', 12 );
+
+		return array( max( 1, $default ) );
+	}
+
+	public static function normalize_installment_count( int $count ): ?int {
+		$choices = self::installment_choices();
+		if ( in_array( $count, $choices, true ) ) {
+			return $count;
+		}
+
+		$default = (int) self::get( 'default_installments', 12 );
+		if ( in_array( $default, $choices, true ) ) {
+			return $default;
+		}
+
+		return $choices[0] ?? null;
 	}
 }

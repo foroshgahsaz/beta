@@ -28,7 +28,10 @@ final class SettingsPage {
 		$is_bank = isset( $_GET['page'] ) && 'rfb-settings-bank' === $_GET['page'];
 		?>
 		<div class="wrap rfb-admin" dir="rtl">
-			<h1><?php echo esc_html( $is_bank ? __( 'تنظیمات اتصال بانک', 'refah-beta' ) : __( 'تنظیمات فروش اعتباری', 'refah-beta' ) ); ?></h1>
+			<div class="rfb-hero">
+				<h1><?php echo esc_html( $is_bank ? __( 'تنظیمات اتصال بانک', 'refah-beta' ) : __( 'تنظیمات فروش اعتباری', 'refah-beta' ) ); ?></h1>
+				<p><?php echo esc_html( $is_bank ? __( 'اتصال امن به API بانک رفاه – بتا', 'refah-beta' ) : __( 'قوانین فروش اعتباری و محدودیت اقساط در فروشگاه', 'refah-beta' ) ); ?></p>
+			</div>
 			<form method="post">
 				<?php wp_nonce_field( 'rfb_settings' ); ?>
 				<table class="form-table">
@@ -50,6 +53,10 @@ final class SettingsPage {
 						<tr><th><?php esc_html_e( 'حداقل مبلغ (بانک)', 'refah-beta' ); ?></th><td><input type="number" name="min_amount" value="<?php echo esc_attr( (string) $s['min_amount'] ); ?>" /></td></tr>
 						<tr><th><?php esc_html_e( 'حداکثر مبلغ (بانک)', 'refah-beta' ); ?></th><td><input type="number" name="max_amount" value="<?php echo esc_attr( (string) $s['max_amount'] ); ?>" /></td></tr>
 						<tr><th><?php esc_html_e( 'اقساط پیش‌فرض', 'refah-beta' ); ?></th><td><input type="number" name="default_installments" value="<?php echo esc_attr( (string) $s['default_installments'] ); ?>" /></td></tr>
+						<tr><th><?php esc_html_e( 'گزینه‌های مجاز اقساط', 'refah-beta' ); ?></th><td>
+							<input class="large-text" name="allowed_installment_counts" value="<?php echo esc_attr( (string) ( $s['allowed_installment_counts'] ?? '' ) ); ?>" placeholder="6,12,24" />
+							<p class="description"><?php esc_html_e( 'فقط این تعدادها در پاپ‌آپ checkout نمایش داده می‌شود (با کاما جدا کنید). مثال: 6,12', 'refah-beta' ); ?></p>
+						</td></tr>
 						<tr><th><?php esc_html_e( 'تسویه مهمان', 'refah-beta' ); ?></th><td><label><input type="checkbox" name="guest_checkout" value="yes" <?php checked( $s['guest_checkout'], 'yes' ); ?> /> <?php esc_html_e( 'مجاز', 'refah-beta' ); ?></label></td></tr>
 						<tr><th><?php esc_html_e( 'محصولات مجاز (ID با کاما)', 'refah-beta' ); ?></th><td><input class="large-text" name="allowed_product_ids" value="<?php echo esc_attr( (string) $s['allowed_product_ids'] ); ?>" /></td></tr>
 						<tr><th><?php esc_html_e( 'محصولات ممنوع', 'refah-beta' ); ?></th><td><input class="large-text" name="restricted_product_ids" value="<?php echo esc_attr( (string) $s['restricted_product_ids'] ); ?>" /></td></tr>
@@ -77,6 +84,7 @@ final class SettingsPage {
 			'token_request_format', 'api_auth_header_mode', 'installments_http_method', 'amount_unit',
 			'gateway_title', 'gateway_description', 'min_amount', 'max_amount', 'default_installments', 'guest_checkout',
 			'allowed_product_ids', 'restricted_product_ids', 'allowed_category_ids', 'restricted_category_ids', 'store_currency_factor',
+			'allowed_installment_counts',
 		);
 
 		foreach ( $fields as $field ) {

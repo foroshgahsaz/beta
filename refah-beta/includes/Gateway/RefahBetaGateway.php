@@ -46,10 +46,6 @@ final class RefahBetaGateway extends \WC_Payment_Gateway {
 	}
 
 	public function payment_fields(): void {
-		if ( $this->description ) {
-			echo wp_kses_post( wpautop( wptexturize( $this->description ) ) );
-		}
-
 		wc_get_template(
 			'checkout/payment-fields.php',
 			array(),
